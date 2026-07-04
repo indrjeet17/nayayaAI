@@ -78,7 +78,8 @@ export const LawyerConsultation = () => {
             <button
               key={spec}
               onClick={() => setSpecialtyFilter(spec)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border ${
+              title={spec}
+              className={`px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors border cursor-pointer ${
                 specialtyFilter === spec
                   ? 'bg-primary border-primary text-white'
                   : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-500 hover:border-slate-350 dark:hover:border-slate-700'
@@ -120,7 +121,7 @@ export const LawyerConsultation = () => {
                 <div className="flex items-center gap-4 text-[10px] text-slate-400 font-medium py-1.5">
                   <span className="flex items-center gap-0.5"><FiClock className="h-3 w-3" /> {lawyer.experience} Yrs Exp</span>
                   <span className="flex items-center gap-0.5"><FiMapPin className="h-3 w-3 truncate" /> {lawyer.location.split(',')[0]}</span>
-                  <span className="flex items-center gap-0.5 font-bold text-slate-650 dark:text-slate-350"><FiDollarSign className="h-3 w-3" /> {lawyer.fee}</span>
+                  <span className="flex items-center gap-0.5 font-bold text-slate-655 dark:text-slate-350"><FiDollarSign className="h-3 w-3" /> {lawyer.fee}</span>
                 </div>
 
                 <div className="flex gap-2 pt-2">
@@ -128,6 +129,7 @@ export const LawyerConsultation = () => {
                     size="sm" 
                     onClick={() => setBookingLawyer(lawyer)}
                     icon={FiCalendar}
+                    title={`Book consultation slot with ${lawyer.name}`}
                   >
                     Book Slot
                   </Button>
@@ -135,6 +137,7 @@ export const LawyerConsultation = () => {
                     size="sm" 
                     variant="outline" 
                     onClick={() => setProfileLawyer(lawyer)}
+                    title={`View biography and credentials of ${lawyer.name}`}
                   >
                     View Bio
                   </Button>
@@ -180,10 +183,14 @@ export const LawyerConsultation = () => {
             </div>
 
             <div className="pt-4 flex gap-2 justify-end">
-              <Button variant="outline" onClick={() => setProfileLawyer(null)}>
+              <Button variant="outline" onClick={() => setProfileLawyer(null)} title="Return to advocate directory">
                 Go Back
               </Button>
-              <Button onClick={() => { setBookingLawyer(profileLawyer); setProfileLawyer(null); }} icon={FiCalendar}>
+              <Button 
+                onClick={() => { setBookingLawyer(profileLawyer); setProfileLawyer(null); }} 
+                icon={FiCalendar}
+                title={`Schedule appointment session with ${profileLawyer.name}`}
+              >
                 Book Consultation Slot
               </Button>
             </div>

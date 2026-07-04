@@ -32,9 +32,15 @@ export const Signup = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      await signup(data.name, data.email, data.password, selectedRole);
+      const loggedUser = await signup(data.name, data.email, data.password, selectedRole);
       showToast('Account registered successfully', 'success');
-      navigate('/dashboard');
+      if (loggedUser.role === 'citizen') {
+        navigate('/citizen/dashboard');
+      } else if (loggedUser.role === 'lawyer') {
+        navigate('/lawyer/dashboard');
+      } else {
+        navigate('/');
+      }
     } catch (err) {
       showToast('Registration failed. Try again.', 'danger');
     } finally {

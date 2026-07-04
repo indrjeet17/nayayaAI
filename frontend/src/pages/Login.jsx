@@ -28,11 +28,20 @@ export const Login = () => {
   const onSubmit = async (data) => {
     setLoading(true);
     try {
-      await login(data.email, data.password);
+      const loggedUser = await login(data.email, data.password);
       showToast('Logged in successfully', 'success');
-      navigate('/dashboard');
+      
+      if (loggedUser.role === 'citizen') {
+        navigate('/citizen/dashboard');
+      } else if (loggedUser.role === 'lawyer') {
+        navigate('/lawyer/dashboard');
+      } else if (loggedUser.role === 'admin') {
+        navigate('/admin/dashboard');
+      } else {
+        navigate('/');
+      }
     } catch (err) {
-      showToast('Invalid credentials. Hint: use any email.', 'danger');
+      showToast('Invalid credentials. Use citizen@test.com, lawyer@test.com, or admin@test.com with 123456.', 'danger');
     } finally {
       setLoading(false);
     }

@@ -3,7 +3,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState({ id: 'guest', name: 'Guest', role: 'guest' });
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -21,15 +21,25 @@ export const AuthProvider = ({ children }) => {
     await new Promise((resolve) => setTimeout(resolve, 800));
 
     // Mock verification
-    let role = 'citizen';
-    let name = 'Aarav Patel';
+    let role = null;
+    let name = '';
     
-    if (email.startsWith('lawyer')) {
-      role = 'lawyer';
-      name = 'Adv. Rohan Sharma';
-    } else if (email.startsWith('admin')) {
-      role = 'admin';
-      name = 'System Administrator';
+    if (password === '123456') {
+      if (email === 'citizen@test.com') {
+        role = 'citizen';
+        name = 'Aarav Patel';
+      } else if (email === 'lawyer@test.com') {
+        role = 'lawyer';
+        name = 'Adv. Rohan Sharma';
+      } else if (email === 'admin@test.com') {
+        role = 'admin';
+        name = 'System Administrator';
+      }
+    }
+
+    if (!role) {
+      setLoading(false);
+      throw new Error('Invalid credentials');
     }
 
     const mockUser = {
@@ -69,7 +79,8 @@ export const AuthProvider = ({ children }) => {
   const logout = async () => {
     setLoading(true);
     await new Promise((resolve) => setTimeout(resolve, 500));
-    setUser(null);
+    const guestUser = { id: 'guest', name: 'Guest', role: 'guest' };
+    setUser(guestUser);
     localStorage.removeItem('nyaya-user');
     setLoading(false);
   };
@@ -89,7 +100,7 @@ export const AuthProvider = ({ children }) => {
       value={{
         user,
         loading,
-        isAuthenticated: !!user,
+        isAuthenticated: user && user.role !== 'guest',
         login,
         signup,
         logout,
